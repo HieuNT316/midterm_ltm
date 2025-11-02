@@ -1,0 +1,50 @@
+{
+  "name": "mistvpn",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MistVPN - VPN service với backend API và browser extension",
+  "license": "MIT",
+  "workspaces": [
+    "backend",
+    "extension"
+  ],
+  "scripts": {
+    "backend:dev": "yarn workspace backend start:dev",
+    "backend:start": "yarn workspace backend start",
+    "backend:build": "yarn workspace backend build",
+    "backend:test": "yarn workspace backend test",
+    "backend:lint": "yarn workspace backend lint",
+    "backend:type-check": "cd backend && tsc --noEmit",
+    "extension:dev": "yarn workspace extension dev",
+    "extension:build": "yarn workspace extension build",
+    "extension:type-check": "cd extension && tsc --noEmit",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md}\"",
+    "lint": "yarn backend:lint",
+    "type-check": "yarn backend:type-check && yarn extension:type-check",
+    "install:all": "yarn install",
+    "clean": "rm -rf node_modules backend/node_modules extension/node_modules",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "backend/**/*.ts": [
+      "prettier --write",
+      "bash -c 'cd backend && eslint --fix'"
+    ],
+    "extension/**/*.{ts,tsx}": [
+      "prettier --write"
+    ],
+    "**/*.{json,md}": [
+      "prettier --write"
+    ]
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "yarn": ">=1.22.0"
+  },
+  "devDependencies": {
+    "husky": "^9.1.7",
+    "lint-staged": "^16.2.5",
+    "prettier": "^3.6.2"
+  }
+}

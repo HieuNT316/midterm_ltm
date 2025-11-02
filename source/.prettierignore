@@ -1,0 +1,33 @@
+# Dependencies
+node_modules
+.pnp
+.pnp.js
+
+# Build outputs
+dist
+build
+out
+.plasmo
+coverage
+
+# Logs
+*.log
+
+# Yarn
+.yarn
+yarn.lock
+
+# Git
+.git
+.husky
+
+# OS
+.DS_Store
+
+# IDE
+.vscode
+.idea
+
+# Misc
+.env
+.env.*

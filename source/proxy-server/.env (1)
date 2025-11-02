@@ -1,0 +1,18 @@
+# Proxy Server Configuration
+SOCKS5_PORT=1080
+HEALTH_PORT=8080
+
+# Central Backend API (Ngrok Tunnel)
+CENTRAL_API_URL=https://jacquelyne-chocolaty-unresolutely.ngrok-free.dev/api
+PROXY_API_KEY=mistvpn-proxy-secret-key-change-in-production
+
+# Server Identity (MUST be unique for each proxy server)
+SERVER_ID=azure-sea-01
+SERVER_NAME=EAST ASIA #1
+SERVER_HOST=20.78.3.68
+SERVER_PORT=1080
+SERVER_COUNTRY=Japan
+SERVER_LOCATION=Tokyo
+
+# Logging
+LOG_LEVEL=info
